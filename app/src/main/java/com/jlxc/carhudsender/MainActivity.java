@@ -14,6 +14,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ScrollView;
 
 public class MainActivity extends Activity {
     private static final int REQ_CAPTURE = 1001;
@@ -28,10 +29,17 @@ public class MainActivity extends Activity {
     }
 
     private void buildUi() {
+        ScrollView scrollView = new ScrollView(this);
+        scrollView.setFillViewport(false);
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(22), dp(18), dp(22), dp(18));
+        root.setPadding(dp(22), dp(18), dp(22), dp(26));
         root.setGravity(Gravity.CENTER_HORIZONTAL);
+        scrollView.addView(root, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT,
+                ScrollView.LayoutParams.WRAP_CONTENT
+        ));
 
         TextView title = new TextView(this);
         title.setText("Car HUD Sender\n车机端截图发送器");
@@ -67,7 +75,7 @@ public class MainActivity extends Activity {
         });
         root.addView(stop, new LinearLayout.LayoutParams(-1, dp(56)));
 
-        setContentView(root);
+        setContentView(scrollView);
     }
 
     private EditText addField(LinearLayout root, String label, String value, int inputType) {
